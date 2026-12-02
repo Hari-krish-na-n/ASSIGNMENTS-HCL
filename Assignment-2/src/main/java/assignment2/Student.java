@@ -1,7 +1,7 @@
-package student;
+package assignment2;
 
 /**
- * Represents a student with an ID, full name, and marks (0-100).
+ * Represents a student with an ID, name, and marks (0-100).
  */
 public class Student {
 

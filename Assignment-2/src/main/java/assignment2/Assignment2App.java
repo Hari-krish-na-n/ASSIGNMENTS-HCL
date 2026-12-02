@@ -1,36 +1,28 @@
-package student;
+package assignment2;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 /**
- * Entry point demonstrating Assignment 1 (Functional Interfaces & Collections)
- * and Assignment 2 (Streams, Optional, Text Blocks, and Switch Expressions).
+ * Entry point for Assignment 2: Modern Java (8-21) features.
  */
-public class StudentApp {
+public class Assignment2App {
 
     public static void main(String[] args) {
         ArrayList<Student> students = StudentData.getSampleStudents();
-        StudentService service = new StudentService();
+        StudentAnalyticsService service = new StudentAnalyticsService();
 
-        System.out.println("=== Assignment 1: Functional Interfaces & Collections ===");
-        System.out.println("Total students loaded in ArrayList: " + students.size());
-        System.out.println();
-        System.out.println("Passed Students (Predicate >= 50 -> Function -> Consumer):");
-        service.printPassedStudents(students);
-
-        System.out.println();
         System.out.println("=== Assignment 2.1: Stream Pipeline Analytics ===");
         long passedCount = service.countPassedStudents(students);
         int highestMark = service.findHighestMark(students).orElse(0);
         double averageMark = service.calculateAverageMark(students).orElse(0.0);
 
+        System.out.println("Total Students        : " + students.size());
         System.out.println("Passed Students Count : " + passedCount);
         System.out.println("Highest Mark          : " + highestMark);
         System.out.printf("Average Mark          : %.2f%n", averageMark);
 
-        // Demonstrate safe handling of an empty collection.
         List<Student> emptyList = List.of();
         System.out.println("Empty List Check      : passed=" + service.countPassedStudents(emptyList)
                 + ", highest=" + service.findHighestMark(emptyList).orElse(0)
@@ -38,8 +30,8 @@ public class StudentApp {
 
         System.out.println();
         System.out.println("=== Assignment 2.2: Optional Student Search ===");
-        demonstrateStudentSearch(service, students, 104);
-        demonstrateStudentSearch(service, students, 999);
+        demonstrateSearch(service, students, 104);
+        demonstrateSearch(service, students, 999);
 
         System.out.println();
         System.out.println("=== Assignment 2.3: Text-Block-Based Report ===");
@@ -52,7 +44,6 @@ public class StudentApp {
             System.out.println("Marks: " + marks + " -> Grade: " + GradeCalculator.calculateGrade(marks));
         }
 
-        // Demonstrate invalid marks validation.
         int[] invalidMarks = {-5, 105};
         for (int marks : invalidMarks) {
             try {
@@ -63,7 +54,7 @@ public class StudentApp {
         }
     }
 
-    private static void demonstrateStudentSearch(StudentService service, List<Student> students, int id) {
+    private static void demonstrateSearch(StudentAnalyticsService service, List<Student> students, int id) {
         Optional<Student> result = service.findStudentById(students, id);
 
         result.ifPresentOrElse(

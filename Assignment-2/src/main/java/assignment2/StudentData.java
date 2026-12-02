@@ -1,9 +1,10 @@
-package student;
+package assignment2;
 
 import java.util.ArrayList;
 
 /**
- * Provides sample student records stored in an ArrayList for analytics demonstrations.
+ * Provides sample Student records covering all grade categories (A-F)
+ * and pass/fail boundary marks.
  */
 public final class StudentData {
 
@@ -12,10 +13,9 @@ public final class StudentData {
     }
 
     /**
-     * Returns an ArrayList of 12 realistic students covering all grade ranges (A-F)
-     * and both pass (>= 50) and fail (< 50) cases.
+     * Returns an ArrayList of 12 realistic Student objects.
      *
-     * @return mutable ArrayList of sample Student objects
+     * @return ArrayList of sample Student records
      */
     public static ArrayList<Student> getSampleStudents() {
         ArrayList<Student> students = new ArrayList<>();

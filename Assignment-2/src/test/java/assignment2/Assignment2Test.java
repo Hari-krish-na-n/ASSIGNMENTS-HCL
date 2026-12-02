@@ -1,4 +1,4 @@
-package student;
+package assignment2;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -13,47 +13,28 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Unit tests verifying Assignment 1 and Assignment 2 requirements.
+ * Unit tests for Assignment 2 Modern Java features.
  */
-class StudentAnalyticsTest {
+class Assignment2Test {
 
     private ArrayList<Student> students;
-    private StudentService service;
+    private StudentAnalyticsService service;
 
     @BeforeEach
     void setUp() {
         students = StudentData.getSampleStudents();
-        service = new StudentService();
+        service = new StudentAnalyticsService();
     }
 
     @Test
-    void sampleDataShouldContainAtLeastTenStudents() {
-        assertTrue(students.size() >= 10);
-        assertEquals(12, students.size());
-    }
-
-    @Test
-    void functionalPipelineShouldFilterFormatAndConsumePassedStudents() {
-        List<String> outputLines = new ArrayList<>();
-        service.processPassedStudents(students, outputLines::add);
-
-        assertEquals(9, outputLines.size());
-        assertTrue(outputLines.get(0).contains("ID: 101"));
-        assertTrue(outputLines.get(0).contains("Aarav Sharma"));
-        assertTrue(outputLines.get(0).contains("94"));
-        assertTrue(outputLines.stream().noneMatch(line -> line.contains("Meera Joshi")));
-        assertTrue(outputLines.stream().noneMatch(line -> line.contains("Arjun Kulkarni")));
-    }
-
-    @Test
-    void streamAnalyticsShouldCalculatePassedCountHighestAndAverage() {
+    void streamPipelineShouldCalculatePassedCountHighestAndAverage() {
         assertEquals(9, service.countPassedStudents(students));
         assertEquals(94, service.findHighestMark(students).orElse(-1));
         assertEquals(66.58, service.calculateAverageMark(students).orElse(0.0), 0.01);
     }
 
     @Test
-    void streamAnalyticsShouldHandleEmptyAndNullCollectionsSafely() {
+    void streamPipelineShouldHandleEmptyAndNullListsSafely() {
         List<Student> empty = List.of();
         assertEquals(0, service.countPassedStudents(empty));
         assertTrue(service.findHighestMark(empty).isEmpty());
@@ -76,7 +57,7 @@ class StudentAnalyticsTest {
     }
 
     @Test
-    void reportShouldIncludeSummaryAndAllStudentDetails() {
+    void textBlockReportShouldContainSummaryAndStudentGrades() {
         String report = service.generateReport(students);
 
         assertTrue(report.contains("STUDENT ANALYTICS REPORT"));
@@ -90,7 +71,7 @@ class StudentAnalyticsTest {
     }
 
     @Test
-    void switchExpressionShouldMapAllSixGradeRanges() {
+    void switchExpressionShouldMapAllSixGrades() {
         assertEquals("A", GradeCalculator.calculateGrade(100));
         assertEquals("A", GradeCalculator.calculateGrade(90));
         assertEquals("B", GradeCalculator.calculateGrade(89));
@@ -106,7 +87,7 @@ class StudentAnalyticsTest {
     }
 
     @Test
-    void gradeCalculatorShouldRejectInvalidMarks() {
+    void switchExpressionShouldRejectInvalidMarks() {
         assertThrows(IllegalArgumentException.class, () -> GradeCalculator.calculateGrade(-1));
         assertThrows(IllegalArgumentException.class, () -> GradeCalculator.calculateGrade(101));
     }

@@ -1,4 +1,4 @@
-package student;
+package assignment2;
 
 /**
  * Maps numeric marks (0-100) to letter grades using a Java 17 switch expression.
@@ -10,10 +10,10 @@ public final class GradeCalculator {
     }
 
     /**
-     * Calculates the letter grade for the given marks using a switch expression.
+     * Converts validated marks (0-100) into a grade (A-F) using a switch expression.
      *
-     * @param marks student marks between 0 and 100
-     * @return grade letter ("A" through "F")
+     * @param marks student score between 0 and 100
+     * @return letter grade ("A" through "F")
      * @throws IllegalArgumentException if marks are outside 0..100
      */
     public static String calculateGrade(int marks) {
@@ -22,7 +22,6 @@ public final class GradeCalculator {
                     "Invalid marks: " + marks + ". Marks must be between 0 and 100.");
         }
 
-        // Convert marks into a tens-digit category (0..10) for the switch expression.
         int category = marks / 10;
         return switch (category) {
             case 10, 9 -> "A";

@@ -6,12 +6,12 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.hcl.training</groupId>
-    <artifactId>part-a-module-wise-assignments</artifactId>
+    <artifactId>assignment-2-modern-java</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
 
-    <name>Part A - Module-wise Assignments 1 and 2</name>
-    <description>Student Analytics Application demonstrating Functional Interfaces, Collections, Streams, Optional, Text Blocks, and Switch Expressions in Java 17</description>
+    <name>Assignment 2 - Modern Java (8-21)</name>
+    <description>HCL Part A Assignment 2 demonstrating Stream analytics, Optional, Text Blocks, and Switch Expressions</description>
 
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
@@ -51,7 +51,7 @@
                 <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>student.StudentApp</mainClass>
+                            <mainClass>assignment2.Assignment2App</mainClass>
                         </manifest>
                     </archive>
                 </configuration>
