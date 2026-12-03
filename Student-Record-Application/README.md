@@ -1,7 +1,7 @@
 # Student Record Application
 
 ## Project Description
-A beginner-friendly Java 17 console application that manages student records (ID, name, email, and marks) in an ArrayList with Maven build support.
+A beginner-friendly, lightweight Java 17 CLI Student Record Manager that manages student records (ID, name, email, and marks) in an `ArrayList` with Maven build support—built to demonstrate Git branching, merging, conflict resolution, and remote collaboration.
 
 ## Features
 - Add a student record (ID, name, email, and marks with validation)
