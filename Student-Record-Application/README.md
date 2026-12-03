@@ -41,3 +41,10 @@ Enter Student Email: aarav.sharma@example.com
 Enter Marks (0-100): 88
 Student added successfully: ID: 101 | Name: Aarav Sharma | Email: aarav.sharma@example.com | Marks: 88
 ```
+
+## Git Workflow Demonstrated
+- **Initial Commit:** `initial commit: student record application`
+- **Feature Branch:** `feature/student-email` merged into `main`
+- **Merge Conflict & Resolution:** `feature/update-readme` and `feature/update-description` conflicted on `README.md` and were resolved manually (see [GIT-MERGE-CONFLICT-REPORT.md](GIT-MERGE-CONFLICT-REPORT.md))
+- **Branches Used:** `main`, `feature/student-email`, `feature/update-readme`, `feature/update-description`
+- **Remote Repository:** https://github.com/Hari-krish-na-n/ASSIGNMENTS-HCL
