@@ -1,7 +1,7 @@
 # Student Record Application
 
 ## Project Description
-A simple console-based Java application for managing student records (ID, name, email, and marks) using an `ArrayList`, created to practice Git fundamentals and collaboration workflows.
+A beginner-friendly Java 17 console application that manages student records (ID, name, email, and marks) in an ArrayList with Maven build support.
 
 ## Features
 - Add a student record (ID, name, email, and marks with validation)
