@@ -72,10 +72,13 @@ public class StudentApp {
             System.out.print("Enter Student Name: ");
             String name = scanner.nextLine().trim();
 
+            System.out.print("Enter Student Email: ");
+            String email = scanner.nextLine().trim();
+
             System.out.print("Enter Marks (0-100): ");
             int marks = Integer.parseInt(scanner.nextLine().trim());
 
-            Student student = new Student(id, name, marks);
+            Student student = new Student(id, name, email, marks);
             if (app.addStudent(student)) {
                 System.out.println("Student added successfully: " + student);
             } else {

@@ -1,10 +1,10 @@
 # Student Record Application
 
 ## Project Description
-A simple console-based Java application for managing student records (ID, name, and marks) using an `ArrayList`, created to practice Git fundamentals and collaboration workflows.
+A simple console-based Java application for managing student records (ID, name, email, and marks) using an `ArrayList`, created to practice Git fundamentals and collaboration workflows.
 
 ## Features
-- Add a student record (with input validation and duplicate ID protection)
+- Add a student record (ID, name, email, and marks with validation)
 - Display all stored students
 - Search for a student by ID
 
@@ -37,6 +37,7 @@ java -jar target/student-record-application-1.0.0.jar
 Enter your choice: 1
 Enter Student ID: 101
 Enter Student Name: Aarav Sharma
+Enter Student Email: aarav.sharma@example.com
 Enter Marks (0-100): 88
-Student added successfully: ID: 101 | Name: Aarav Sharma | Marks: 88
+Student added successfully: ID: 101 | Name: Aarav Sharma | Email: aarav.sharma@example.com | Marks: 88
 ```
