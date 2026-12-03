@@ -1,0 +1,42 @@
+# Student Record Application
+
+## Project Description
+A simple console-based Java application for managing student records (ID, name, and marks) using an `ArrayList`, created to practice Git fundamentals and collaboration workflows.
+
+## Features
+- Add a student record (with input validation and duplicate ID protection)
+- Display all stored students
+- Search for a student by ID
+
+## Technologies Used
+- Java 17
+- Apache Maven
+- JUnit 5 (for unit testing)
+- Git & GitHub
+
+## Prerequisites
+- JDK 17 or higher
+- Apache Maven 3.8+
+- Git
+
+## How to Compile and Run
+```bash
+mvn clean test
+mvn package
+java -jar target/student-record-application-1.0.0.jar
+```
+
+## Example Application Output
+```text
+=== Student Record Application ===
+
+1. Add Student
+2. Display All Students
+3. Search Student by ID
+4. Exit
+Enter your choice: 1
+Enter Student ID: 101
+Enter Student Name: Aarav Sharma
+Enter Marks (0-100): 88
+Student added successfully: ID: 101 | Name: Aarav Sharma | Marks: 88
+```
