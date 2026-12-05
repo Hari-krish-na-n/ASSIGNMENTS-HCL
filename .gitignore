@@ -1,15 +1,17 @@
+# Java compiled files
+*.class
+
 # Maven
 target/
-
-# Compiled Java files
-*.class
 
 # Logs
 *.log
 
-# IDE files
+# IntelliJ IDEA
 .idea/
 *.iml
+
+# Eclipse
 .classpath
 .project
 .settings/
@@ -17,7 +19,7 @@ target/
 # VS Code
 .vscode/
 
-# Operating system files
+# OS files
 .DS_Store
 Thumbs.db
 

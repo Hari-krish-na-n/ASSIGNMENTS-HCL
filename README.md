@@ -1,150 +1,143 @@
 # HCL Java Training — Student Assignments
 
-## 1. About
-This repository contains my **HCL Java Training (Part A)** assignments, Maven-based Java implementations, unit tests, and learning documentation. Each assignment is organized in its own folder with source code, sample outputs, and a clear explanation written for trainer and recruiter review.
+## About This Repository
+This repository contains my **HCL Java Training (Part A)** assignments, Maven-based Java implementations, automated JUnit 5 tests, and learning documentation completed as part of HCL placement preparation. Each assignment lives in its own cleanly organized folder with a concise README and a detailed `ASSIGNMENT-XX.md` walkthrough.
 
 ---
 
-## 2. Assignment Overview
+## Assignment Overview
 
-| Assignment | Title | Topics Covered | Status |
+| No. | Assignment | Topics | Status |
 |---|---|---|---|
-| Assignment 1 | Functional Interfaces and Collections | `Student` model, `ArrayList`, `Predicate`, `Function`, `Consumer` | Completed |
-| Assignment 2 | Modern Java (8–21) | Streams, `Optional`, Text Blocks, `switch` Expressions | Completed |
-| Assignment 3 | Git Fundamentals and Collaboration | Git, Branches, Merge, Conflict Resolution, `.gitignore`, Remote Push & Pull | Completed |
-| Assignment 4 | Maven, IDE, and Debugging | Maven Lifecycle, JUnit 5 (`test` scope), Logical Defect Debugging, Stack Trace Analysis | Completed |
-
-*(Note: `Assignment-01-Modern-Java/` is preserved from an earlier combined Modern Java practice submission.)*
+| 01 | Functional Interfaces and Collections | `Predicate`, `Function`, `Consumer`, Collections | Completed |
+| 02 | Modern Java (8–21) | Streams, `Optional`, Text Blocks, Switch Expressions | Completed |
+| 03 | Git Fundamentals and Collaboration | Git, Branches, Merge, Conflicts, `.gitignore`, Remote | Completed |
+| 04 | Maven, IDE, and Debugging | Maven, JUnit, Debugging, Stack Traces | Completed |
 
 ---
 
-## 3. Repository Structure
+## Repository Structure
 
 ```text
 ASSIGNMENTS-HCL/
-├── .gitignore
+│
 ├── README.md
+├── .gitignore
 │
-├── Assignment-1/
+├── Assignment-01-Functional-Interfaces/
 │   ├── pom.xml
 │   ├── .gitignore
+│   ├── src/
+│   ├── README.md
 │   ├── ASSIGNMENT-01.md
-│   ├── README.md
 │   ├── ONE-PAGE-EXPLANATION.md
-│   ├── sample-output.txt
-│   └── src/
+│   └── sample-output.txt
 │
-├── Assignment-2/
+├── Assignment-02-Modern-Java/
 │   ├── pom.xml
 │   ├── .gitignore
+│   ├── src/
+│   ├── README.md
 │   ├── ASSIGNMENT-02.md
-│   ├── README.md
 │   ├── ONE-PAGE-EXPLANATION.md
-│   ├── sample-output.txt
-│   └── src/
+│   └── sample-output.txt
 │
-├── Assignment-3/
-│   ├── pom.xml
-│   ├── .gitignore
-│   ├── ASSIGNMENT-03.md
-│   ├── README.md
+├── Assignment-03-Git-Fundamentals/
+│   ├── Student-Record-Application/
+│   │   ├── pom.xml
+│   │   ├── .gitignore
+│   │   └── src/
 │   ├── GIT-MERGE-CONFLICT-REPORT.md
 │   ├── GIT-ASSIGNMENT-EXPLANATION.md
-│   └── src/
+│   ├── README.md
+│   └── ASSIGNMENT-03.md
 │
 ├── Assignment-04-Maven-IDE-Debugging/
 │   ├── pom.xml
 │   ├── .gitignore
-│   ├── ASSIGNMENT-04.md
-│   ├── README.md
+│   ├── src/
 │   ├── debugging/
 │   │   ├── DEBUGGING-REPORT.md
 │   │   └── STACKTRACE-ANALYSIS.md
-│   └── src/
+│   ├── README.md
+│   └── ASSIGNMENT-04.md
 │
-└── Assignment-01-Modern-Java/
-    ├── pom.xml
-    ├── README.md
-    ├── results/
-    └── src/
+└── archive/
+    └── Assignment-01-Modern-Java/   (Earlier combined Java 21 record prototype preserved for history)
 ```
 
 ---
 
-## 4. Individual Assignment Details
+## Assignment Details
 
-### Assignment 1 — Functional Interfaces and Collections
-- **Description:** Stores 12 student records in an `ArrayList<Student>` and uses `Predicate<Student>`, `Function<Student, String>`, and `Consumer<String>` in a Stream pipeline to filter, format, and print passing students (`marks >= 50`).
-- **Concepts Learned:** `java.util.function` interfaces, Stream `filter()` / `map()` / `forEach()`, JUnit 5 testing.
-- **Documentation:** [ASSIGNMENT-01.md](Assignment-1/ASSIGNMENT-01.md) · [ONE-PAGE-EXPLANATION.md](Assignment-1/ONE-PAGE-EXPLANATION.md)
-- **Project Folder:** [Assignment-1/](Assignment-1/)
+### Assignment 01 — Functional Interfaces and Collections
+- **Description:** Stores 12 student records in an `ArrayList<Student>` and uses `Predicate<Student>`, `Function<Student, String>`, and `Consumer<String>` in a Stream pipeline to filter, format, and print students who scored 50 or above.
+- **Important Concepts:** `ArrayList`, `Predicate`, `Function`, `Consumer`, Stream `filter()` / `map()` / `forEach()`, JUnit 5.
+- **Links:** [README](Assignment-01-Functional-Interfaces/README.md) · [Detailed Assignment Doc](Assignment-01-Functional-Interfaces/ASSIGNMENT-01.md)
 
-### Assignment 2 — Modern Java (8–21)
-- **Description:** Calculates passed student count, highest mark, and average mark using Streams, searches students safely with `Optional<Student>`, builds a formatted report with Java Text Blocks (`"""`), and maps marks (`0–100`) to grades (`A–F`) via a `switch` expression.
-- **Concepts Learned:** `mapToInt()`, `max()`, `average()`, `Optional` (`ifPresentOrElse`, `orElse`), Text Blocks, Java 17 `switch` expressions.
-- **Documentation:** [ASSIGNMENT-02.md](Assignment-2/ASSIGNMENT-02.md) · [ONE-PAGE-EXPLANATION.md](Assignment-2/ONE-PAGE-EXPLANATION.md)
-- **Project Folder:** [Assignment-2/](Assignment-2/)
+### Assignment 02 — Modern Java (8–21)
+- **Description:** Calculates passed student count, highest mark, and average mark via Streams, safely searches students by ID using `Optional<Student>`, builds a formatted Text Block (`"""`) report, and maps marks to letter grades (`A–F`) with a `switch` expression.
+- **Important Concepts:** `mapToInt()`, `max()`, `average()`, `Optional` (`ifPresentOrElse`, `orElse`), Text Blocks, Java 17 `switch` expressions.
+- **Links:** [README](Assignment-02-Modern-Java/README.md) · [Detailed Assignment Doc](Assignment-02-Modern-Java/ASSIGNMENT-02.md)
 
-### Assignment 3 — Git Fundamentals and Collaboration
-- **Description:** Console-based Maven Student Record Application (`add`, `display`, `search by ID`) used to practice repository initialization, `.gitignore`, feature branching (`feature/student-email`), deliberate merge conflict resolution (`feature/update-readme` vs `feature/update-description`), and GitHub `push`/`pull`.
-- **Concepts Learned:** Git commits, branching and merging, resolving conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`), `.gitignore`, remote collaboration.
-- **Documentation:** [ASSIGNMENT-03.md](Assignment-3/ASSIGNMENT-03.md) · [GIT-MERGE-CONFLICT-REPORT.md](Assignment-3/GIT-MERGE-CONFLICT-REPORT.md) · [GIT-ASSIGNMENT-EXPLANATION.md](Assignment-3/GIT-ASSIGNMENT-EXPLANATION.md)
-- **Project Folder:** [Assignment-3/](Assignment-3/)
+### Assignment 03 — Git Fundamentals and Collaboration
+- **Description:** Console-based Java/Maven Student Record Application used to practice Git initialization, feature branching (`feature/student-email`), merging, intentional merge conflict resolution (`feature/update-readme` vs `feature/update-description`), `.gitignore`, and GitHub `push`/`pull`.
+- **Important Concepts:** Commits, branching, merging, resolving `<<<<<<<` / `=======` / `>>>>>>>` conflict markers, `.gitignore`, remote collaboration.
+- **Links:** [README](Assignment-03-Git-Fundamentals/README.md) · [Detailed Assignment Doc](Assignment-03-Git-Fundamentals/ASSIGNMENT-03.md) · [Merge Conflict Report](Assignment-03-Git-Fundamentals/GIT-MERGE-CONFLICT-REPORT.md)
 
-### Assignment 4 — Maven, IDE, and Debugging
-- **Description:** Student Management Maven project demonstrating the Maven build lifecycle (`clean`, `compile`, `test`, `package`), JUnit 5 `test`-scoped dependency, fixing an integer-division defect in `calculateAverageMarks()`, and analyzing a real `IllegalArgumentException` stack trace.
-- **Concepts Learned:** Maven lifecycle phases, dependency scopes, unit testing, breakpoint debugging workflow, reading Java stack traces.
-- **Documentation:** [ASSIGNMENT-04.md](Assignment-04-Maven-IDE-Debugging/ASSIGNMENT-04.md) · [DEBUGGING-REPORT.md](Assignment-04-Maven-IDE-Debugging/debugging/DEBUGGING-REPORT.md) · [STACKTRACE-ANALYSIS.md](Assignment-04-Maven-IDE-Debugging/debugging/STACKTRACE-ANALYSIS.md)
-- **Project Folder:** [Assignment-04-Maven-IDE-Debugging/](Assignment-04-Maven-IDE-Debugging/)
+### Assignment 04 — Maven, IDE, and Debugging
+- **Description:** Student Management Maven project demonstrating the Maven build lifecycle (`clean`, `compile`, `test`, `package`), JUnit 5 `test`-scoped dependency setup, debugging and fixing an integer-division defect, and analyzing an `IllegalArgumentException` stack trace.
+- **Important Concepts:** Maven lifecycle phases, dependency scopes, unit testing, IDE breakpoint workflow, reading stack traces.
+- **Links:** [README](Assignment-04-Maven-IDE-Debugging/README.md) · [Detailed Assignment Doc](Assignment-04-Maven-IDE-Debugging/ASSIGNMENT-04.md) · [Debugging Report](Assignment-04-Maven-IDE-Debugging/debugging/DEBUGGING-REPORT.md) · [Stack Trace Analysis](Assignment-04-Maven-IDE-Debugging/debugging/STACKTRACE-ANALYSIS.md)
 
 ---
 
-## 5. Technologies Used
-- **Java:** Target release Java 17 (compiled and executed on JDK 27 during verification)
-- **Build Tool:** Apache Maven 3.10.0
-- **Testing Framework:** JUnit Jupiter 5.10.2 (`test` scope)
-- **Version Control:** Git & GitHub
+## Technologies Used
+- Java (target release Java 17; compiled and verified on JDK 27; `archive/Assignment-01-Modern-Java` targets Java 21)
+- Apache Maven 3.10.0
+- JUnit Jupiter 5.10.2 (`test` scope)
+- Git & GitHub
 
 ---
 
-## 6. How to Run
-
-Each assignment is an independent Maven project:
+## How to Use This Repository
+Navigate into any assignment folder (`Student-Record-Application` inside `Assignment-03-Git-Fundamentals`) and run Maven commands:
 
 ```bash
-# Assignment 1
-cd Assignment-1
+# Assignment 01
+cd Assignment-01-Functional-Interfaces
 mvn clean test package
 java -jar target/assignment-1-functional-interfaces-1.0.0.jar
 
-# Assignment 2
-cd ../Assignment-2
+# Assignment 02
+cd ../Assignment-02-Modern-Java
 mvn clean test package
 java -jar target/assignment-2-modern-java-1.0.0.jar
 
-# Assignment 3
-cd ../Assignment-3
+# Assignment 03
+cd ../Assignment-03-Git-Fundamentals/Student-Record-Application
 mvn clean test package
 java -jar target/student-record-application-1.0.0.jar
 
-# Assignment 4
-cd ../Assignment-04-Maven-IDE-Debugging
+# Assignment 04
+cd ../../Assignment-04-Maven-IDE-Debugging
 mvn clean compile test package
 java -jar target/assignment-04-maven-ide-debugging-1.0.0.jar
 ```
 
 ---
 
-## 7. Learning Outcomes
-- Writing cleaner, declarative Java collection processing using functional interfaces and Streams.
-- Avoiding null-pointer bugs with `Optional` and simplifying formatting/branching using Text Blocks and `switch` expressions.
-- Managing feature branches, resolving real merge conflicts, and collaborating safely with Git and GitHub.
-- Building, testing, packaging, debugging logical defects, and interpreting stack traces in Maven Java projects.
+## Learning Outcomes
+- Writing clean, declarative Java collection pipelines using functional interfaces and Streams.
+- Handling absent values safely with `Optional` and simplifying formatting and branching with Text Blocks and `switch` expressions.
+- Collaborating with Git branches, resolving merge conflicts, excluding build artifacts via `.gitignore`, and syncing with GitHub remotes.
+- Building, testing, packaging, debugging logical defects, and interpreting stack traces in Maven projects.
 
 ---
 
-## 8. Author
+## Author
 - **Name:** Hari Krishna
 - **Registration Number:** `<Registration Number>`
+- **Email:** `<Email Address>`
 - **Training Program:** HCL Java Training
 - **GitHub Repository:** [https://github.com/Hari-krish-na-n/ASSIGNMENTS-HCL](https://github.com/Hari-krish-na-n/ASSIGNMENTS-HCL)

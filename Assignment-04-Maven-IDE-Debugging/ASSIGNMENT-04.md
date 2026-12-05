@@ -1,43 +1,89 @@
-# Assignment 4 — Maven, IDE, and Debugging
+# Assignment 04 — Maven, IDE, and Debugging
 
-## 1. Assignment Number & Title
-- **Assignment Number:** Part A — Assignment 4
+## 1. Assignment Details
+- **Assignment Number:** Part A — Assignment 04
 - **Assignment Title:** Maven, IDE, and Debugging
-
-## 2. Student Details
 - **Student Name:** Hari Krishna
 - **Registration Number:** `<Registration Number>`
 - **Course / Training:** HCL Java Training
 
-## 3. Problem Statement
-1. Create a standard Maven Java project for a simple Student Management application (`Student` ID, name, marks; `StudentService` to add, retrieve, and validate records).
-2. Add an external test dependency (`junit-jupiter`) to `pom.xml` with `test` scope and explain its purpose.
-3. Execute and verify the Maven lifecycle phases: `mvn clean`, `mvn compile`, `mvn test`, and `mvn package`.
-4. Introduce an intentional logical defect, document how to inspect and fix it with an IDE debugger, and verify the corrected result.
+---
+
+## 2. Problem Statement
+1. Create a standard Maven Java project with a Student Management application (student ID, name, marks, service methods, and basic validation).
+2. Add an external dependency (`junit-jupiter`) to `pom.xml`, explain its `test` scope, and write unit tests.
+3. Run and verify `mvn clean`, `mvn compile`, `mvn test`, and `mvn package`.
+4. Demonstrate an intentional logical defect, document IDE breakpoint debugging steps, fix the bug, and re-verify.
 5. Generate and analyze a real Java stack trace.
 
+---
+
+## 3. Objective
+This assignment teaches how Maven structures, tests, and packages Java projects, how to isolate and fix silent logical defects using breakpoints and unit tests, and how to read Java stack traces efficiently.
+
+---
+
 ## 4. Approach
-1. Set up the Maven directory layout with `<maven.compiler.release>17</maven.compiler.release>` and `junit-jupiter` `5.10.2` (`<scope>test</scope>`).
-2. Implement `Student` with range/blank validation, `StudentService` with duplicate protection and average calculation, and `Main` to demonstrate execution and stack trace printing.
-3. Write `StudentServiceTest` with 4 unit tests covering CRUD, validation, empty state, and decimal average precision.
-4. Intentionally introduce integer division in `calculateAverageMarks()`, observe the failing test and wrong console output, then fix it with `(double) totalMarks / students.size()` and re-run all Maven lifecycle phases.
+1. Create the standard Maven layout with `<maven.compiler.release>17</maven.compiler.release>` and `junit-jupiter` (`5.10.2`).
+2. Implement `Student`, `StudentService`, `Main`, and `StudentServiceTest`.
+3. Reproduce an intentional integer-division defect in `calculateAverageMarks()`, verify the test failure (`84.0` vs `84.33`), fix it with `(double) totalMarks / students.size()`, and run all Maven lifecycle phases.
+4. Capture and analyze a real `IllegalArgumentException` stack trace triggered by invalid marks (`-10`).
 
-## 5. Implementation
-- `src/main/java/com/hcl/assignment4/Student.java`: Validates `id > 0`, non-blank `name`, and `0 <= marks <= 100`.
-- `src/main/java/com/hcl/assignment4/StudentService.java`: Provides `addStudent()`, `getAllStudents()`, `findStudentById()`, and `calculateAverageMarks()`.
-- `src/main/java/com/hcl/assignment4/Main.java`: Adds 3 sample students (`85`, `90`, `78`), prints the average (`84.33`), and calls `demonstrateInvalidMarksException()` to print an `IllegalArgumentException` stack trace safely.
-- `src/test/java/com/hcl/assignment4/StudentServiceTest.java`: JUnit 5 test suite verifying behavior and edge cases.
-- `pom.xml`: Configures `maven-compiler-plugin` (`3.13.0`), `maven-surefire-plugin` (`3.2.5`), `maven-jar-plugin` (`3.4.1`), and `junit-jupiter` (`5.10.2`, `test` scope).
+---
 
-## 6. Output / Test Evidence
+## 5. Maven Project Structure
+```text
+Assignment-04-Maven-IDE-Debugging/
+├── .gitignore
+├── pom.xml
+├── README.md
+├── ASSIGNMENT-04.md
+├── debugging/
+│   ├── DEBUGGING-REPORT.md
+│   └── STACKTRACE-ANALYSIS.md
+└── src/
+    ├── main/java/com/hcl/assignment4/
+    │   ├── Student.java
+    │   ├── StudentService.java
+    │   └── Main.java
+    └── test/java/com/hcl/assignment4/
+        └── StudentServiceTest.java
+```
 
-### Maven Lifecycle Results (Observed After Fix)
-- `mvn clean`: Deleted `target/` — `BUILD SUCCESS` (`1.723 s`)
-- `mvn compile`: Compiled 3 source files with `javac [debug release 17]` — `BUILD SUCCESS` (`8.576 s`)
-- `mvn test`: Executed `com.hcl.assignment4.StudentServiceTest` — `Tests run: 4, Failures: 0, Errors: 0, Skipped: 0`, `BUILD SUCCESS` (`11.031 s`)
-- `mvn package`: Built `target/assignment-04-maven-ide-debugging-1.0.0.jar` — `BUILD SUCCESS` (`12.402 s`)
+---
 
-### Actual Console Output (`java -jar target/assignment-04-maven-ide-debugging-1.0.0.jar`)
+## 6. External Dependency Explanation
+`pom.xml` configures **JUnit Jupiter**:
+```xml
+<dependency>
+    <groupId>org.junit.jupiter</groupId>
+    <artifactId>junit-jupiter</artifactId>
+    <version>5.10.2</version>
+    <scope>test</scope>
+</dependency>
+```
+- **Why Required:** Provides `@Test`, `@BeforeEach`, and assertion utilities (`assertEquals`, `assertThrows`, `assertTrue`) to verify `StudentService` automatically.
+- **Why `<scope>test</scope>`:** Makes JUnit available only during `testCompile` and `test` execution (`mvn test`) and excludes test libraries from the packaged runtime JAR (`target/assignment-04-maven-ide-debugging-1.0.0.jar`).
+
+---
+
+## 7. Implementation
+- **`Student.java`**: Validates `id > 0`, non-blank `name`, and `0 <= marks <= 100`.
+- **`StudentService.java`**: Stores students in an `ArrayList<Student>`, rejects `null` and duplicate IDs, supports `findStudentById()`, and computes `calculateAverageMarks()`.
+- **`Main.java`**: Adds 3 students (`85`, `90`, `78`), prints the average (`84.33`), and calls `demonstrateInvalidMarksException()` to print a real stack trace safely.
+- **`StudentServiceTest.java`**: 4 JUnit 5 tests covering add/retrieve, validation/duplicates, decimal average precision, and empty list behavior.
+
+---
+
+## 8. Build and Test Results
+| Maven Command | Purpose | Verified Output |
+|---|---|---|
+| `mvn clean` | Removes previous `target/` build output | `BUILD SUCCESS` (`1.723 s`) |
+| `mvn compile` | Compiles main source code (`3` files, Java 17) | `BUILD SUCCESS` (`8.576 s`) |
+| `mvn test` | Compiles and executes JUnit 5 unit tests | `Tests run: 4, Failures: 0, Errors: 0, Skipped: 0`, `BUILD SUCCESS` |
+| `mvn package` | Packages compiled classes into JAR | `BUILD SUCCESS` (`12.402 s`) |
+
+Console output from `java -jar target/assignment-04-maven-ide-debugging-1.0.0.jar`:
 ```text
 === Student Records ===
 Student{id=101, name='Aarav Sharma', marks=85}
@@ -52,19 +98,27 @@ java.lang.IllegalArgumentException: Marks must be between 0 and 100: -10
 	at com.hcl.assignment4.Main.main(Main.java:23)
 ```
 
-## 7. Debugging Report
-See [`debugging/DEBUGGING-REPORT.md`](debugging/DEBUGGING-REPORT.md) for the full report. Summary:
-- **Defect:** Integer division `totalMarks / students.size()` dropped decimals (`253 / 3` returned `84.0` instead of `84.33`), failing `shouldCalculateExactAverageMarksWithDecimals`.
+---
+
+## 9. Debugging Report
+See [`debugging/DEBUGGING-REPORT.md`](debugging/DEBUGGING-REPORT.md).
+- **Bug:** `totalMarks / students.size()` performed integer division (`253 / 3 = 84.0` instead of `84.33`), failing `shouldCalculateExactAverageMarksWithDecimals`.
 - **Fix:** Cast `totalMarks` to `(double)` at `StudentService.java:48`.
-- **Breakpoint Guide:** Exact breakpoint at `StudentService.java:48` (or `44`) with Step Over, Step Into, Resume, and variable inspection steps for IntelliJ IDEA / VS Code.
+- **IDE Breakpoint Guide:** Exact breakpoint lines (`44` and `48`), Step Over / Step Into / Resume instructions, and expected variable values (`totalMarks = 253`, `students.size() = 3`).
 
-## 8. Stack Trace Analysis
-See [`debugging/STACKTRACE-ANALYSIS.md`](debugging/STACKTRACE-ANALYSIS.md) for the full breakdown. Summary:
+---
+
+## 10. Stack Trace Analysis
+See [`debugging/STACKTRACE-ANALYSIS.md`](debugging/STACKTRACE-ANALYSIS.md).
 - **Exception:** `java.lang.IllegalArgumentException: Marks must be between 0 and 100: -10`
-- **Origin:** `Student.<init>(Student.java:20)` called from `Main.demonstrateInvalidMarksException(Main.java:28)`.
+- **Origin:** `Student.<init>(Student.java:20)` invoked from `Main.demonstrateInvalidMarksException(Main.java:28)` and `Main.main(Main.java:23)`.
 
-## 9. Learning Reflection
-This assignment taught me how Maven separates compiling, testing, and packaging into predictable lifecycle phases, why test dependencies use `<scope>test</scope>`, how subtle arithmetic bugs like integer division show up in unit tests and debugger variable views, and how to trace an exception from the throwing line back to the caller using a stack trace.
+---
 
-## 10. Conclusion
-Assignment 4 is complete and verified. All Maven lifecycle commands (`clean`, `compile`, `test`, `package`) succeed, all 4 JUnit 5 tests pass, the logical defect is fixed and documented, and the stack trace is captured and analyzed.
+## 11. Learning Reflection
+I learned how Maven standardizes build phases, why test dependencies use `<scope>test</scope>`, how unit tests expose silent truncation bugs like integer division, and how to trace exceptions from the throwing line down to the caller.
+
+---
+
+## 12. Conclusion
+Assignment 04 is complete and verified. All Maven lifecycle commands pass, all 4 JUnit 5 tests pass, the logical defect is resolved, and both debugging and stack trace reports are documented.
